@@ -32,6 +32,34 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Scheduled Cache Pruning
+    |--------------------------------------------------------------------------
+    |
+    | Expired database entries and stale Redis tag references are pruned from
+    | the default store, including its stack and failover layers. Set stores
+    | to a list of names to select the stores for either task explicitly.
+    | Keep the scheduler running so expired rows and tag indexes don't build up.
+    |
+    */
+
+    'pruning' => [
+        // Remove expired rows from the selected database cache stores.
+        'database' => [
+            'enabled' => (bool) env('CACHE_DATABASE_PRUNING_ENABLED', true),
+            'schedule' => env('CACHE_DATABASE_PRUNING_SCHEDULE', '11 * * * *'),
+            'stores' => null,
+        ],
+
+        // Remove stale references from the selected Redis tag indexes.
+        'stale_tags' => [
+            'enabled' => (bool) env('CACHE_STALE_TAG_PRUNING_ENABLED', true),
+            'schedule' => env('CACHE_STALE_TAG_PRUNING_SCHEDULE', '43 3 * * *'),
+            'stores' => null,
+        ],
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Cache Stores
     |--------------------------------------------------------------------------
     |

@@ -61,6 +61,23 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Scheduled Rate Limiter Pruning
+    |--------------------------------------------------------------------------
+    |
+    | The scheduler removes expired rows when the default store uses the
+    | database driver. Set stores to a list to prune specific stores instead.
+    | Without cleanup, expired keys remain in the rate_limits table.
+    |
+    */
+
+    'pruning' => [
+        'enabled' => (bool) env('RATE_LIMITER_PRUNING_ENABLED', true),
+        'schedule' => env('RATE_LIMITER_PRUNING_SCHEDULE', '41 * * * *'),
+        'stores' => null,
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Rate Limiter Prefix
     |--------------------------------------------------------------------------
     |
