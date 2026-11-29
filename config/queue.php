@@ -195,6 +195,14 @@ return [
         'table' => 'job_batches',
         'results_table' => 'job_batch_results',
         'deletions_table' => 'job_batch_deletions',
+
+        // Prune finished batches and their results after the retention period.
+        // Keep cleanup running to drain pending Redis result deletions, too.
+        'pruning' => [
+            'enabled' => (bool) env('QUEUE_BATCH_PRUNING_ENABLED', true),
+            'schedule' => env('QUEUE_BATCH_PRUNING_SCHEDULE', '23 2 * * *'),
+            'hours' => 24,
+        ],
     ],
 
     /*
@@ -219,5 +227,12 @@ return [
         'driver' => env('QUEUE_FAILED_DRIVER', 'database-uuids'),
         'database' => env('DB_CONNECTION', 'sqlite'),
         'table' => 'failed_jobs',
+
+        // Keep failures available for retry unless scheduled pruning is enabled.
+        'pruning' => [
+            'enabled' => (bool) env('QUEUE_FAILED_JOB_PRUNING_ENABLED', false),
+            'schedule' => env('QUEUE_FAILED_JOB_PRUNING_SCHEDULE', '29 4 * * *'),
+            'hours' => 24,
+        ],
     ],
 ];
