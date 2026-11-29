@@ -139,15 +139,22 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Session Sweeping Lottery
+    | Session Garbage Collection
     |--------------------------------------------------------------------------
     |
-    | Some session drivers must manually sweep their storage location to get
-    | rid of old sessions from storage. Here are the chances that it will
-    | happen on a given request. By default, the odds are 2 out of 100.
+    | Run the scheduler to remove expired database sessions and session files.
+    | For local files, run it on each node that stores them. Without cleanup,
+    | expired rows and files accumulate. Disable the schedule to use the
+    | request lottery instead. Other drivers keep their own cleanup behavior.
     |
     */
 
+    'garbage_collection' => [
+        'enabled' => (bool) env('SESSION_GARBAGE_COLLECTION_ENABLED', true),
+        'schedule' => env('SESSION_GARBAGE_COLLECTION_SCHEDULE', '27 * * * *'),
+    ],
+
+    // When the request lottery applies, these odds collect garbage on 2 of 100 requests on average.
     'lottery' => [2, 100],
 
     /*
