@@ -207,6 +207,13 @@ return [
             'table' => env('AUTH_PASSWORD_RESET_TOKEN_TABLE', 'password_reset_tokens'),
             'expire' => 60,
             'throttle' => 60,
+
+            // Schedule cleanup of expired database reset tokens for this broker.
+            // Expired rows remain in the token table until cleanup runs.
+            'pruning' => [
+                'enabled' => (bool) env('AUTH_PASSWORD_RESET_PRUNING_ENABLED', true),
+                'schedule' => env('AUTH_PASSWORD_RESET_PRUNING_SCHEDULE', '4,19,34,49 * * * *'),
+            ],
         ],
     ],
 
