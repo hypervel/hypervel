@@ -26,6 +26,18 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Security Event Log Channel
+    |--------------------------------------------------------------------------
+    |
+    | The LogSecurityEvent listener writes security events to this channel.
+    | Omit this setting or leave it null to use the default log channel.
+    |
+    */
+
+    'security_channel' => env('LOG_SECURITY_CHANNEL'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Deprecations Log Channel
     |--------------------------------------------------------------------------
     |
