@@ -97,7 +97,7 @@
         "lint:fix": "@php vendor/bin/php-cs-fixer fix",
         "analyse": [
             "Composer\\Config::disableProcessTimeout",
-            "@php vendor/bin/phpstan analyse --memory-limit 300M -c phpstan.neon"
+            "@php vendor/bin/phpstan analyse --memory-limit=2G -c phpstan.neon"
         ],
         "serve": [
             "Composer\\Config::disableProcessTimeout",
