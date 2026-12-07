@@ -42,9 +42,10 @@ return [
     | through another named connection. When omitted, migrations use the
     | selected connection itself.
     |
-    | MySQL, MariaDB and PostgreSQL connections emulate prepared statements
-    | by default. Hypervel runs each prepared query only once, so a separate
-    | prepare on the server would add a round trip to each of them.
+    | MySQL and MariaDB connections emulate prepared statements by default,
+    | and PostgreSQL connections send each query with its values in one
+    | round trip. Hypervel runs each prepared query only once, so a separate
+    | prepare on the server would only add a round trip.
     |
     */
 
@@ -144,7 +145,6 @@ return [
             'mask_bindings_in_exception_messages' => (bool) env('DB_MASK_BINDINGS', false),
             'search_path' => 'public',
             'sslmode' => env('DB_SSLMODE', 'prefer'),
-            'emulate_prepares' => (bool) env('DB_EMULATE_PREPARES', true),
             'pool' => [
                 'min_retained_connections' => (int) env('DB_MIN_RETAINED_CONNECTIONS', 1),
                 'max_connections' => (int) env('DB_MAX_CONNECTIONS', 10),
@@ -172,7 +172,6 @@ return [
             'mask_bindings_in_exception_messages' => (bool) env('DB_MASK_BINDINGS', false),
             'search_path' => 'public',
             'sslmode' => env('DB_POOLED_SSLMODE', env('DB_SSLMODE', 'prefer')),
-            'emulate_prepares' => (bool) env('DB_EMULATE_PREPARES', true),
             'migrations_connection' => 'pgsql',
             'pool' => [
                 'min_retained_connections' => (int) env('DB_POOLED_MIN_RETAINED_CONNECTIONS', 1),
