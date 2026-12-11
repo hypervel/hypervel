@@ -78,7 +78,10 @@ return [
         // Disabled by default — when behind a reverse proxy (nginx), Swoole
         // compression is wasted CPU since the proxy decompresses and
         // re-compresses for the client. Enable for direct-to-client setups.
+        // Higher levels (up to 9) make responses slightly smaller but cost
+        // more worker CPU.
         Constant::OPTION_HTTP_COMPRESSION => (bool) env('SERVER_HTTP_COMPRESSION', false),
+        Constant::OPTION_HTTP_COMPRESSION_LEVEL => (int) env('SERVER_HTTP_COMPRESSION_LEVEL', 1),
     ],
 
     /*
