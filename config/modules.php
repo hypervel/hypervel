@@ -39,6 +39,7 @@ return [
     | The modules listed here stay installed but are not loaded: none of
     | their service providers, routes, configuration, views, migrations
     | or commands are registered. Workers read this list as they boot.
+    | List short module names (for example "billing", not "modules/billing").
     |
     */
 
