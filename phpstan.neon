@@ -3,3 +3,6 @@ parameters:
   paths:
     - app
     - config
+    - modules
+  moduleAllowedAppClasses:
+    - App\Models\User

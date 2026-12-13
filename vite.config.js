@@ -10,6 +10,10 @@ export default defineConfig({
             refresh: [
                 'app/View/Components/**',
                 'lang/**',
+                'modules/*/lang/**',
+                'modules/*/resources/views/**',
+                'modules/*/routes/**',
+                'modules/*/src/View/Components/**',
                 'resources/lang/**',
                 'resources/views/**',
                 'routes/**',
