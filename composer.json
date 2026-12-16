@@ -60,7 +60,41 @@
         },
         "policy": {
             "cooldown": {
-                "period": "1 day"
+                "period": "1 day",
+                "ignore": {
+                    "symfony/error-handler": {
+                        "constraint": "8.1.15 || 8.2.2",
+                        "reason": "Allow the patched Symfony release while earlier versions are blocked by security advisories."
+                    },
+                    "symfony/http-client": {
+                        "constraint": "8.1.15 || 8.2.2",
+                        "reason": "Allow the patched Symfony release while earlier versions are blocked by security advisories."
+                    },
+                    "symfony/http-foundation": {
+                        "constraint": "8.1.15 || 8.2.2",
+                        "reason": "Allow the patched Symfony release while earlier versions are blocked by security advisories."
+                    },
+                    "symfony/http-kernel": {
+                        "constraint": "8.1.15 || 8.2.2",
+                        "reason": "Allow the patched Symfony release while earlier versions are blocked by security advisories."
+                    },
+                    "symfony/mailer": {
+                        "constraint": "8.1.15 || 8.2.2",
+                        "reason": "Allow the patched Symfony release while earlier versions are blocked by security advisories."
+                    },
+                    "symfony/mime": {
+                        "constraint": "8.1.15 || 8.2.2",
+                        "reason": "Allow the patched Symfony release while earlier versions are blocked by security advisories."
+                    },
+                    "symfony/psr-http-message-bridge": {
+                        "constraint": "8.1.15 || 8.2.2",
+                        "reason": "Allow the patched Symfony release while earlier versions are blocked by security advisories."
+                    },
+                    "symfony/routing": {
+                        "constraint": "8.1.15 || 8.2.2",
+                        "reason": "Allow the patched Symfony release while earlier versions are blocked by security advisories."
+                    }
+                }
             }
         }
     },
