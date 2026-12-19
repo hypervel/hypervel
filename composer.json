@@ -20,7 +20,7 @@
         }
     ],
     "require": {
-        "php": "^8.4",
+        "php": "^8.5",
         "hypervel/framework": "^0.4"
     },
     "require-dev": {
