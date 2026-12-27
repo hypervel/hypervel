@@ -32,9 +32,7 @@ php artisan serve
 
 Once the development server has started, the application will be available at [http://localhost:8000](http://localhost:8000).
 
-For applications with a React frontend, see the official [React starter kit](https://github.com/hypervel/react-starter-kit).
-
-See the [installation documentation](https://hypervel.org/docs/installation) and [starter kit documentation](https://hypervel.org/docs/starter-kits) for complete setup instructions.
+See the [installation documentation](https://hypervel.org/docs/installation) for complete setup instructions.
 
 ## Resources
 
