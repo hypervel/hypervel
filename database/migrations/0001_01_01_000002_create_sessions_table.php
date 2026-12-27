@@ -15,13 +15,12 @@ return new class extends Migration {
         Schema::create('sessions', function (Blueprint $table) {
             $table->string('id')->primary();
             $table->string('user_id')->nullable();
-            $table->string('auth_provider')->nullable();
             $table->ipAddress('ip_address')->nullable();
             $table->text('user_agent')->nullable();
             $table->longText('payload');
             $table->integer('last_activity')->index();
 
-            // User-session management never looks up guest sessions by their null owner.
+            // Keep guest sessions out of the index on databases that support partial indexes.
             $table->index('user_id')->whereNotNull('user_id');
         });
     }
